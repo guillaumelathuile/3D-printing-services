@@ -1,17 +1,37 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site } from '../config';
+import photo1 from '../assets/realisation-1.png';
+import photo2 from '../assets/realisation-2.png';
+
 const mail = `mailto:${site.email}?subject=${encodeURIComponent('Demande de pièce 3D')}`;
+
+// Pour ajouter une réalisation : importer la photo ci-dessus, puis ajouter une ligne ici.
+const realisations = [
+  {
+    img: photo1,
+    alt: "Petit sapin de Noël imprimé en 3D, avec un socle gris et des étages dorés",
+    titre: "Sapin de Noël bicolore",
+    texte: "Mon premier objet imprimé : socle et tronc gris, étages dorés, réalisé en deux couleurs en une seule impression.",
+  },
+  {
+    img: photo2,
+    alt: "Pédale de pied de mât de planche à voile grise, avec perçages pour ressort et axe et stries sur le dessus pour l'adhérence",
+    titre: "Pédale de pied de mât",
+    texte: "Ma première pièce de planche à voile : des cotes précises, des perçages pour le ressort et l'axe, et des stries sur le dessus.",
+  },
+];
 ---
 <Base
   title={`${site.name} – Conception et impression 3D sur mesure`}
-  description="Conception et impression 3D sur mesure : pièces utilitaires, prototypes, pièces de remplacement, avec une spécialité en électronique et mécatronique."
+  description="Conception et impression 3D sur mesure : pièces utilitaires, prototypes, pièces de remplacement, avec deux spécialités : électronique et mécatronique, sports de plein air (vélo, VTT, glisse)."
 >
   <main>
     <div class="wrap hero">
       <div>
         <h1>Des pièces 3D conçues pour vos projets.</h1>
-        <p>Une pièce à créer, à reproduire ou à réparer ? Je la conçois et je l'imprime sur mesure, pour un usage quotidien comme pour un projet technique, avec une vraie spécialité en électronique et mécatronique.</p>
+        <p>Une pièce à créer, à reproduire ou à réparer ? Je la conçois et je l'imprime sur mesure, pour un usage quotidien comme pour un projet technique, avec deux spécialités : l'électronique et la mécatronique, et les sports de plein air.</p>
         <a class="btn" href={mail}>Décrire ma pièce</a>
         <p class="note">Le service ouvre prochainement. Écrivez-moi pour discuter d'un projet ou être prévenu.</p>
       </div>
@@ -36,8 +56,12 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Demande de piè
         <div><h3>Maison, loisirs et passions</h3><p>Modélisme, jeux, rangement, décoration fonctionnelle, cadeaux sur mesure. Si vous hésitez, posez la question.</p></div>
       </div>
       <div class="focus">
-        <h3>Ma spécialité : l'électronique et la mécatronique</h3>
+        <h3>Spécialité : l'électronique et la mécatronique</h3>
         <p>Boîtiers pour cartes, supports de capteurs, fixations de modules, pièces d'intégration : je pense le montage, l'accès aux connecteurs, le passage des câbles et la ventilation dès la conception. Je fabrique le boîtier ou le support qui accueille vos circuits, mais je ne réalise pas les circuits eux-mêmes.</p>
+      </div>
+      <div class="focus">
+        <h3>Spécialité : les sports de plein air</h3>
+        <p>Vélo et VTT, surf et planche à voile : supports et accessoires, adaptateurs, protections, pièces de remplacement introuvables ou arrêtées. Je choisis des matières adaptées au dehors, à l'humidité et aux chocs (ASA, PETG, TPU). Je ne fabrique pas de pièces de sécurité (freinage, casque, fixations porteuses).</p>
       </div>
     </div></section>
 
@@ -62,7 +86,7 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Demande de piè
     </div></section>
 
     <section id="matieres"><div class="wrap">
-      <h2>Matières et tarifs</h2>
+      <h2>Matières</h2>
       <dl class="rows">
         <div><dt><h3>PLA</h3></dt><dd>Rigide et facile à imprimer. Pour les prototypes et l'usage en intérieur.</dd></div>
         <div><dt><h3>PETG</h3></dt><dd>Plus résistant aux chocs et à l'humidité. Pour les pièces d'usage courant.</dd></div>
@@ -70,13 +94,31 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Demande de piè
         <div><dt><h3>TPU</h3></dt><dd>Matière souple et élastique. Pour les joints, les protections, les amortisseurs et les pièces qui doivent absorber les chocs.</dd></div>
         <div><dt><h3>Polycarbonate (PC)</h3></dt><dd>Très résistant aux chocs et à la température. Pour les pièces mécaniques exigeantes.</dd></div>
         <div><dt><h3>Fibre de carbone</h3></dt><dd>Matériaux renforcés de fibres de carbone : rigides, légers et stables. Pour les pièces structurelles.</dd></div>
-        <div><dt><h3>Tarifs</h3></dt><dd>Sur devis, selon le temps de conception, la matière et le temps d'impression. Les matériaux techniques sont proposés selon faisabilité de la pièce.</dd></div>
       </dl>
+    </div></section>
+
+    <section id="tarifs"><div class="wrap">
+      <h2>Tarifs</h2>
+      <div class="rows">
+        <div><h3>Sur devis</h3><p>Chaque pièce est différente : vous recevez un devis avant toute fabrication.</p></div>
+        <div><h3>Ce qui fait le prix</h3><p>Le temps de conception, la matière, le temps d'impression et le nombre d'exemplaires.</p></div>
+        <div><h3>Matériaux techniques</h3><p>Proposés selon la faisabilité de la pièce. N'hésitez pas à demander.</p></div>
+      </div>
     </div></section>
 
     <section id="realisations"><div class="wrap">
       <h2>Réalisations</h2>
-      <div class="empty">Les premières réalisations seront présentées ici. En attendant, parlez-moi de votre projet.</div>
+      <div class="gallery">
+        {realisations.map((r) => (
+          <figure class="photo">
+            <Image src={r.img} alt={r.alt} width={800} />
+            <figcaption>
+              <h3>{r.titre}</h3>
+              <p>{r.texte}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </div></section>
 
     <section id="contact"><div class="wrap">
@@ -95,5 +137,23 @@ const mail = `mailto:${site.email}?subject=${encodeURIComponent('Demande de piè
     background: rgba(37, 64, 217, 0.06);
     border-radius: 0 6px 6px 0;
   }
+  .focus + .focus { margin-top: 1rem; }
   .focus p { margin: 0.5rem 0 0; color: var(--muted); max-width: 44rem; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 2rem;
+  }
+  .photo { margin: 0; }
+  .photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--line);
+  }
+  .photo figcaption { margin-top: 0.9rem; }
+  .photo figcaption p { margin: 0.3rem 0 0; color: var(--muted); }
 </style>
