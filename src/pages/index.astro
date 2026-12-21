@@ -4,36 +4,66 @@ import Base from '../layouts/Base.astro';
 import { site } from '../config';
 import photo1 from '../assets/realisation-1.jpeg';
 import photo2 from '../assets/realisation-2.jpeg';
+import photo3 from '../assets/realisation-3.jpeg';
+import photo4 from '../assets/realisation-4.jpeg';
+import photo5 from '../assets/realisation-5.jpeg';
 
 const mail = `mailto:${site.email}?subject=${encodeURIComponent('Demande de pièce 3D')}`;
+const mailFichier = `mailto:${site.email}?subject=${encodeURIComponent('Impression de fichier 3D (STL / STEP / open source)')}`;
 
-// Pour ajouter une réalisation : importer la photo ci-dessus, puis ajouter une ligne ici.
+// Pour ajouter une réalisation : importer la photo ci-dessus, puis ajouter une entrée ici.
 const realisations = [
   {
     img: photo1,
-    alt: "Petit sapin de Noël imprimé en 3D, avec un socle gris et des étages dorés",
-    titre: "Sapin de Noël bicolore",
-    texte: "Mon premier objet imprimé : socle et tronc gris, étages dorés, réalisé en deux couleurs en une seule impression.",
+    matiere: 'PLA Silk+ / Basic',
+    alt: "Petit sapin de Noël imprimé en 3D, avec un socle doré en PLA silk+ et des étages verts en PLA basic",
+    titre: 'Sapin de Noël bicolore',
+    texte: "Premier objet imprimé : socle et tronc dorés (PLA Silk+), étages verts (PLA Basic) en deux impressions, avec filetage M10 pour assembler le cône.",
   },
   {
     img: photo2,
-    alt: "Pédale de pied de mât de planche à voile grise, avec perçages pour ressort et axe et stries sur le dessus pour l'adhérence",
-    titre: "Pédale de pied de mât",
-    texte: "Ma première pièce de planche à voile : des cotes précises, des perçages pour le ressort et l'axe, et des stries sur le dessus.",
+    matiere: 'ASA',
+    alt: "Pédale de pied de mât de planche à voile en ASA rouge, avec perçages pour ressort et axe et stries antidérapantes",
+    titre: 'Pédale de pied de mât',
+    texte: "Première pièce de planche à voile : cotes précises, perçages pour ressort et axe, et stries sur le dessus pour l'adhérence.",
+  },
+  {
+    img: photo3,
+    matiere: 'ASA',
+    alt: 'Cache rail de pied de mât Mistral des années 80 imprimé en 3D en ASA',
+    titre: 'Cache rail pied de mât Mistral',
+    texte: 'Cache de rail pour pied de mât de planche à voile Mistral (modèles 1985–1988), conçu pour résister aux UV et aux embruns.',
+  },
+  {
+    img: photo4,
+    matiere: 'PETG-CF',
+    alt: 'Support caméra GoPro ou lampe Stoots en PETG-CF sous support GPS Garmin',
+    titre: 'Support GoPro / lampe Stoots',
+    texte: 'Support sous GPS Garmin pour caméra GoPro, lampe Stoots ou modèles compatibles, rigide et léger en PETG-CF.',
+  },
+  {
+    img: photo5,
+    matiere: 'PETG-CF',
+    alt: 'Version longue du support caméra GoPro ou lampe Stoots en PETG-CF sous support GPS Garmin',
+    titre: 'Support GoPro / lampe Stoots (version longue)',
+    texte: 'Déclinaison à déport allongé sous support GPS Garmin, imprimée en PETG-CF pour dégager l’accessoire.',
   },
 ];
 ---
 <Base
   title={`${site.name} – Conception et impression 3D sur mesure`}
-  description="Conception et impression 3D sur mesure : pièces utilitaires, prototypes, pièces de remplacement, avec deux spécialités : électronique et mécatronique, sports de plein air (vélo, VTT, glisse)."
+  description="Conception et impression 3D sur mesure ou à partir de vos fichiers (STL, STEP, open source) : pièces utilitaires, prototypes, électronique et sports de plein air."
 >
-  <main>
+  <main id="contenu">
     <div class="wrap hero">
       <div>
         <h1>Des pièces 3D conçues pour vos projets.</h1>
-        <p>Une pièce à créer, à reproduire ou à réparer ? Je la conçois et je l'imprime sur mesure, pour un usage quotidien comme pour un projet technique, avec deux spécialités : l'électronique et la mécatronique, et les sports de plein air.</p>
-        <a class="btn" href={mail}>Décrire ma pièce</a>
-        <p class="note">Le service ouvre prochainement. Écrivez-moi pour discuter d'un projet ou être prévenu.</p>
+        <p>Une pièce à créer, à reproduire ou simplement à imprimer ? Je conçois sur mesure ou j’imprime vos fichiers existants (y compris modèles open source), avec deux spécialités : l'électronique et la mécatronique, et les sports de plein air.</p>
+        <div class="actions">
+          <a class="btn" href={mail}>Décrire ma pièce</a>
+          <a class="btn btn-ghost" href={mailFichier}>Faire imprimer un fichier</a>
+        </div>
+        <p class="note">Le service ouvre prochainement. Écrivez-moi pour discuter d'un projet, tester la faisabilité d'un fichier ou être prévenu.</p>
       </div>
       <div class="layers" role="img" aria-label="Illustration de couches d'impression 3D"></div>
     </div>
@@ -42,8 +72,8 @@ const realisations = [
       <h2>Ce que je fais</h2>
       <div class="rows">
         <div><h3>Conception</h3><p>Je dessine la pièce en CAO à partir de votre besoin, de vos cotes, d'une photo ou d'un simple croquis.</p></div>
-        <div><h3>Impression</h3><p>J'imprime en PLA et PETG, ou en matériaux techniques (ABS, ASA, TPU, polycarbonate, fibre de carbone) quand la pièce l'exige, avec un ébavurage soigné.</p></div>
-        <div><h3>Reprise de pièce</h3><p>J'adapte ou je reproduis une pièce existante, cassée ou introuvable.</p></div>
+        <div><h3>Impression à la demande</h3><p>Vous avez déjà le modèle (fichier STL, 3MF, STEP ou projet open source) ? Je m'occupe uniquement de l'impression, du choix matière et de la finition, en PLA, PETG ou matériaux techniques.</p></div>
+        <div><h3>Reprise de pièce</h3><p>J'adapte, corrige ou reproduis une pièce existante, cassée ou introuvable.</p></div>
       </div>
     </div></section>
 
@@ -52,7 +82,7 @@ const realisations = [
       <div class="rows">
         <div><h3>Pièces utilitaires et de remplacement</h3><p>Clips, supports, poignées, fixations, accessoires : la petite pièce introuvable qui bloque tout le reste.</p></div>
         <div><h3>Prototypes et maquettes</h3><p>Pièces d'essai, maquettes fonctionnelles et ajustements rapides avant une version définitive.</p></div>
-        <div><h3>Projets étudiants et makers</h3><p>Pièces uniques ou petites séries pour des projets personnels, scolaires ou associatifs.</p></div>
+        <div><h3>Projets étudiants et makers</h3><p>Pièces uniques ou petites séries pour des projets personnels, scolaires, associatifs ou impressions de modèles communautaires.</p></div>
         <div><h3>Maison, loisirs et passions</h3><p>Modélisme, jeux, rangement, décoration fonctionnelle, cadeaux sur mesure. Si vous hésitez, posez la question.</p></div>
       </div>
       <div class="focus">
@@ -78,10 +108,10 @@ const realisations = [
     <section id="methode"><div class="wrap">
       <h2>Comment ça marche</h2>
       <ol class="steps">
-        <li><h3>Vous décrivez</h3><p>Usage, dimensions, quantité, délai souhaité.</p></li>
-        <li><h3>Je chiffre</h3><p>Vous recevez un devis avant toute fabrication.</p></li>
-        <li><h3>Je conçois</h3><p>Je valide la pièce avec vous avant l'impression.</p></li>
-        <li><h3>J'imprime et je livre</h3><p>Vous recevez la pièce prête à monter.</p></li>
+        <li><h3>Vous envoyez</h3><p>Votre besoin ou votre fichier (STL, 3MF, STEP, lien open source), quantité et délai.</p></li>
+        <li><h3>Je chiffre</h3><p>Vous recevez un devis et un avis de faisabilité avant toute impression.</p></li>
+        <li><h3>Je valide</h3><p>Conception sur mesure ou vérification de l'orientation et des tolérances du fichier.</p></li>
+        <li><h3>J'imprime et je livre</h3><p>Ébavurage soigné et expédition ou remise de la pièce prête à monter.</p></li>
       </ol>
     </div></section>
 
@@ -100,19 +130,25 @@ const realisations = [
     <section id="tarifs"><div class="wrap">
       <h2>Tarifs</h2>
       <div class="rows">
-        <div><h3>Sur devis</h3><p>Chaque pièce est différente : vous recevez un devis avant toute fabrication.</p></div>
-        <div><h3>Ce qui fait le prix</h3><p>Le temps de conception, la matière, le temps d'impression et le nombre d'exemplaires.</p></div>
-        <div><h3>Matériaux techniques</h3><p>Proposés selon la faisabilité de la pièce. N'hésitez pas à demander.</p></div>
+        <div><h3>Sur devis</h3><p>Chaque demande est différente : vous recevez un devis avant toute fabrication.</p></div>
+        <div><h3>Ce qui fait le prix</h3><p>Le temps de conception (si nécessaire), la matière, le temps d'impression et le nombre d'exemplaires.</p></div>
+        <div><h3>Fichiers déjà prêts</h3><p>Pas de frais de CAO : seuls l'impression, la préparation éventuelle et la matière sont chiffrés.</p></div>
       </div>
     </div></section>
 
     <section id="realisations"><div class="wrap">
-      <h2>Réalisations</h2>
+      <div class="section-head">
+        <h2>Réalisations</h2>
+        <p class="aside">Exemples de pièces imprimées et validées sur le terrain.</p>
+      </div>
       <div class="gallery">
         {realisations.map((r) => (
           <figure class="photo">
-            <Image src={r.img} alt={r.alt} width={800} />
+            <div class="photo-frame">
+              <Image src={r.img} alt={r.alt} width={800} />
+            </div>
             <figcaption>
+              <span class="tag">{r.matiere}</span>
               <h3>{r.titre}</h3>
               <p>{r.texte}</p>
             </figcaption>
@@ -123,13 +159,42 @@ const realisations = [
 
     <section id="contact"><div class="wrap">
       <h2>Parlez-moi de votre projet</h2>
-      <p class="aside" style="margin-top:0">Indiquez l'usage de la pièce, ses dimensions, la quantité et le délai souhaité. Un croquis ou une photo aide beaucoup.</p>
-      <a class="btn" href={mail}>Écrire à {site.email}</a>
+      <p class="aside" style="margin-top:0">Indiquez l'usage de la pièce, ses dimensions, la quantité et le délai souhaité — ou joignez directement votre fichier STL / STEP / lien open source.</p>
+      <div class="actions">
+        <a class="btn" href={mail}>Écrire à {site.email}</a>
+      </div>
     </div></section>
   </main>
 </Base>
 
 <style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .actions .btn { margin-top: 0; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--line);
+  }
+  .btn-ghost:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .section-head h2,
+  .section-head .aside { margin: 0; }
   .focus {
     margin-top: 2rem;
     padding: 1.25rem 1.5rem;
@@ -141,19 +206,44 @@ const realisations = [
   .focus p { margin: 0.5rem 0 0; color: var(--muted); max-width: 44rem; }
   .gallery {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(18.5rem, 1fr));
+    gap: 1.75rem;
   }
-  .photo { margin: 0; }
+  .photo {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .photo-frame {
+    overflow: hidden;
+    background: var(--line);
+  }
   .photo :global(img) {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 8px;
-    background: var(--line);
+    transition: transform 0.35s ease;
   }
-  .photo figcaption { margin-top: 0.9rem; }
-  .photo figcaption p { margin: 0.3rem 0 0; color: var(--muted); }
+  .photo:hover :global(img) { transform: scale(1.03); }
+  .photo figcaption {
+    padding: 1rem 1.15rem 1.25rem;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background: rgba(37, 64, 217, 0.09);
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    margin-bottom: 0.55rem;
+  }
+  .photo figcaption p { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.96rem; }
 </style>
